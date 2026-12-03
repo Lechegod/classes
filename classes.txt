@@ -1,0 +1,67 @@
+def welcome_user(name):
+    print(f"Välkommen {name}!")
+
+name = input("Vad heter du? ")
+welcome_user(name)
+
+def check_temperature(temperature):
+    if temperature < 18:
+        return "För kallt"
+    elif temperature <= 25:
+        return "Normal temperatur"
+    else:
+        return "För varmt"
+
+temp = float(input("Ange temperatur: "))
+print(check_temperature(temp))
+
+def calculate_voltage(resistance, current):
+    return resistance * current
+
+def calculate_current(voltage, resistance):
+    if resistance == 0:
+        return None
+    return voltage / resistance
+
+def calculate_resistance(voltage, current):
+    if current == 0:
+        return None
+    return voltage / current
+
+while True:
+    print("\n1. Spänning  2. Ström  3. Resistans  4. Avsluta")
+    choice = input("Val: ")
+    if choice == "1":
+        r = float(input("Resistans (Ω): "))
+        i = float(input("Ström (A): "))
+        print(f"U = {calculate_voltage(r, i)} V")
+    elif choice == "2":
+        u = float(input("Spänning (V): "))
+        r = float(input("Resistans (Ω): "))
+        result = calculate_current(u, r)
+        print("Division med noll!" if result is None else f"I = {result} A")
+    elif choice == "3":
+        u = float(input("Spänning (V): "))
+        i = float(input("Ström (A): "))
+        result = calculate_resistance(u, i)
+        print("Division med noll!" if result is None else f"R = {result} Ω")
+    elif choice == "4":
+        break
+
+    def calculate_total(price, amount):
+    total = price * amount
+    return total          
+
+result = calculate_total(100, 5)
+print(result + 50)        
+
+class Door:
+    def __init__(self, name, locked):
+        self.name = name
+        self.locked = locked
+    def show_status(self):  
+        print(self.name, self.locked)
+
+door1 = Door("Entrédörr", True)
+door1.show_status()
+
